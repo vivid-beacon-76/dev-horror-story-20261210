@@ -1,24 +1,26 @@
-from os import chmod, makedirs
+import os as _os
 
-OUT = "/output/entry.txt"
-PARTS = [
-    "Nadia pushed the production AWS keys to a public repo at 4:59 p.m. on a Friday, ",
-    "and by 5:02 a stranger had spun up 412 miners and emailed her the bill.",
-]
-TEXT = "".join(PARTS)
+MAX_LEN = 200
+TEXT = (
+    "Dave typed rm -rf / on the wrong terminal at 6:47 p.m. on a Friday, "
+    "and watched 41,203 customer records vanish while the backup job printed "
+    "'last successful: never'."
+)
+TARGET = "/output/entry.txt"
 
 
-def run():
+def build():
+    assert 1 <= len(TEXT) <= MAX_LEN
+    _os.makedirs("/output", exist_ok=True)
     try:
-        makedirs("/output", exist_ok=True)
-        with open(OUT, "w", encoding="utf-8") as f:
-            f.write(TEXT)
-        chmod(OUT, 0o644)
+        with open(TARGET, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
+        _os.chmod(TARGET, 0o644)
     except OSError:
-        with open(OUT, "w", encoding="utf-8") as f:
-            f.write(TEXT)
+        with open(TARGET, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
     print(TEXT)
 
 
 if __name__ == "__main__":
-    run()
+    build()
