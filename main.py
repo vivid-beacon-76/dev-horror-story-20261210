@@ -11,6 +11,7 @@ TARGET = "/output/entry.txt"
 
 def build():
     assert 1 <= len(TEXT) <= MAX_LEN
+    assert TEXT == TEXT.strip()
     _os.makedirs("/output", exist_ok=True)
     try:
         with open(TARGET, "w", encoding="utf-8") as handle:
